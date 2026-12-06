@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "title": "Menu",
+  "description": "Full restaurant menu: centred course headings and two columns of dishes and prices.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "mesbahismail/Sicily/sicily-base"
+  ],
+  "files": [
+    {
+      "path": "src/components/sicily/menu-list.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { MenuItem } from \"@/components/sicily/menu-item\"\nimport { Reveal } from \"@/components/sicily/reveal\"\nimport { menu as defaultMenu, type MenuCategory } from \"@/components/sicily/site-config\"\n\n/** The full menu: one centred copper heading per course, dishes in two columns. */\nexport function MenuList({\n  categories = defaultMenu,\n  className,\n}: {\n  categories?: MenuCategory[]\n  className?: string\n}) {\n  return (\n    <section className={cn(\"mx-auto max-w-[56rem] px-6 py-16 sm:py-24\", className)}>\n      {categories.map((category, index) => (\n        <div\n          key={category.title}\n          id={category.title.toLowerCase().replace(/[^a-z]+/g, \"-\")}\n          className={cn(\n            \"scroll-mt-24\",\n            index > 0 && \"mt-14 border-t border-border pt-14 sm:mt-16 sm:pt-16\"\n          )}\n        >\n          <Reveal\n            as=\"h2\"\n            className=\"text-center font-label text-lg tracking-[0.12em] text-primary uppercase sm:text-xl\"\n          >\n            {category.title}\n          </Reveal>\n          <div className=\"mt-8 grid gap-x-16 sm:mt-10 sm:grid-cols-2\">\n            {category.items.map((item, itemIndex) => (\n              <Reveal key={item.name + itemIndex} delay={(itemIndex % 2) * 100 + Math.floor(itemIndex / 2) * 60}>\n                <MenuItem item={item} />\n              </Reveal>\n            ))}\n          </div>\n        </div>\n      ))}\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "menu"
+  ],
+  "type": "registry:block"
+}

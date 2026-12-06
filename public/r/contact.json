@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contact",
+  "title": "Contact",
+  "description": "Contact details beside a name, email, subject and message form.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "mesbahismail/Sicily/sicily-base",
+    "input",
+    "label",
+    "textarea"
+  ],
+  "files": [
+    {
+      "path": "src/components/sicily/contact.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CheckIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { Textarea } from \"@/components/ui/textarea\"\nimport {\n  fieldClassName,\n  textareaClassName,\n} from \"@/components/sicily/field-styles\"\nimport { Reveal } from \"@/components/sicily/reveal\"\nimport { Eyebrow, Squiggle } from \"@/components/sicily/section-heading\"\nimport { SicilyButton } from \"@/components/sicily/sicily-button\"\nimport { siteConfig } from \"@/components/sicily/site-config\"\n\nexport type ContactMessage = {\n  name: string\n  email: string\n  subject: string\n  message: string\n}\n\nconst fields = [\n  { name: \"name\", placeholder: \"Name\", type: \"text\", autoComplete: \"name\" },\n  { name: \"email\", placeholder: \"Email\", type: \"email\", autoComplete: \"email\" },\n  { name: \"subject\", placeholder: \"Subject\", type: \"text\", autoComplete: \"off\" },\n] as const\n\n/** Contact details beside a message form. Wire `onSend` to your backend. */\nexport function Contact({\n  contact = siteConfig.contact,\n  onSend,\n  className,\n}: {\n  contact?: typeof siteConfig.contact\n  onSend?: (message: ContactMessage) => void | Promise<void>\n  className?: string\n}) {\n  const id = React.useId()\n  const [status, setStatus] = React.useState<\"idle\" | \"sending\" | \"done\">(\"idle\")\n\n  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    const form = event.currentTarget\n    setStatus(\"sending\")\n    await onSend?.(Object.fromEntries(new FormData(form)) as ContactMessage)\n    form.reset()\n    setStatus(\"done\")\n  }\n\n  const linkClass =\n    \"w-fit font-serif text-[1.45rem] leading-snug underline decoration-foreground/40 decoration-1 underline-offset-[6px] transition-colors hover:text-primary hover:decoration-primary sm:text-[1.6rem]\"\n\n  return (\n    <section\n      className={cn(\n        \"mx-auto grid max-w-[75rem] gap-14 px-6 py-16 sm:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-24 xl:px-0\",\n        className\n      )}\n    >\n      <Reveal variant=\"left\" className=\"flex flex-col gap-3\">\n        <Eyebrow>Contact us</Eyebrow>\n        <a href={`tel:${contact.phone.replace(/\\s/g, \"\")}`} className={linkClass}>\n          {contact.phone}\n        </a>\n        <a href={`mailto:${contact.email}`} className={linkClass}>\n          {contact.email}\n        </a>\n        <a href={contact.mapUrl} target=\"_blank\" rel=\"noreferrer\" className={linkClass}>\n          {contact.address.map((line) => (\n            <span key={line} className=\"block\">\n              {line}\n            </span>\n          ))}\n        </a>\n        <Squiggle className=\"mt-3\" />\n      </Reveal>\n\n      <Reveal as=\"form\" delay={120} onSubmit={handleSubmit} className=\"flex flex-col gap-4\">\n        {fields.map((field) => (\n          <div key={field.name}>\n            <Label htmlFor={`${id}-${field.name}`} className=\"sr-only\">\n              {field.placeholder}\n            </Label>\n            <Input\n              id={`${id}-${field.name}`}\n              name={field.name}\n              type={field.type}\n              autoComplete={field.autoComplete}\n              required={field.name !== \"subject\"}\n              placeholder={field.placeholder}\n              className={fieldClassName}\n            />\n          </div>\n        ))}\n        <div>\n          <Label htmlFor={`${id}-message`} className=\"sr-only\">\n            Message\n          </Label>\n          <Textarea\n            id={`${id}-message`}\n            name=\"message\"\n            required\n            placeholder=\"Message\"\n            className={cn(fieldClassName, textareaClassName)}\n          />\n        </div>\n        <div className=\"mt-4 flex flex-wrap items-center justify-end gap-4\">\n          {status === \"done\" && (\n            <p role=\"status\" className=\"flex animate-sicily-rise items-center gap-2 text-sm text-muted-foreground\">\n              <CheckIcon className=\"size-4 text-primary\" /> Thank you, we&apos;ll be in touch.\n            </p>\n          )}\n          <SicilyButton type=\"submit\" disabled={status === \"sending\"}>\n            {status === \"sending\" ? \"Sending\" : \"Send message\"}\n          </SicilyButton>\n        </div>\n      </Reveal>\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "contact",
+    "form"
+  ],
+  "type": "registry:block"
+}

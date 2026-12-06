@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-oswald",
+  "title": "Oswald",
+  "description": "Oswald, Sicily's condensed capitals for labels and navigation, as --font-oswald.",
+  "type": "registry:font",
+  "font": {
+    "family": "'Oswald Variable', sans-serif",
+    "provider": "google",
+    "import": "Oswald",
+    "variable": "--font-oswald",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/oswald"
+  }
+}

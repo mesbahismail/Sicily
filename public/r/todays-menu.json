@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "todays-menu",
+  "title": "Today's menu",
+  "description": "Chef photo collage beside three dishes of the day.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "mesbahismail/Sicily/sicily-base"
+  ],
+  "files": [
+    {
+      "path": "src/components/sicily/todays-menu.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { MenuItem } from \"@/components/sicily/menu-item\"\nimport { Reveal } from \"@/components/sicily/reveal\"\nimport { SectionHeading } from \"@/components/sicily/section-heading\"\nimport { SicilyLink } from \"@/components/sicily/sicily-button\"\nimport {\n  img,\n  todaysMenu,\n  type MenuItem as MenuItemType,\n  type NavItem,\n} from \"@/components/sicily/site-config\"\n\n/** \"Today's menu\": a chef collage bleeding off the left edge and three dishes. */\nexport function TodaysMenu({\n  eyebrow = \"Today's menu\",\n  title = \"Enjoy the day's dish, straight from the chef to you.\",\n  items = todaysMenu,\n  cta = { label: \"Check the menu\", href: \"/menu\" },\n  images = { main: img(\"today-chef.jpg\"), inset: img(\"today-plate.jpg\") },\n  className,\n}: {\n  eyebrow?: string\n  title?: string\n  items?: MenuItemType[]\n  cta?: NavItem | null\n  images?: { main: string; inset: string }\n  className?: string\n}) {\n  return (\n    <section\n      className={cn(\n        \"grid items-center gap-12 pr-gutter py-16 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-28\",\n        className\n      )}\n    >\n      <div className=\"relative order-2 aspect-[0.93] w-full max-w-[34rem] lg:order-1 lg:max-w-none\">\n        <Reveal\n          variant=\"image\"\n          className=\"group/img absolute bottom-0 left-0 h-[88%] w-[77%] overflow-hidden\"\n        >\n          {/* eslint-disable-next-line @next/next/no-img-element */}\n          <img\n            src={images.main}\n            alt=\"A chef plating a dish\"\n            loading=\"lazy\"\n            className=\"size-full object-cover transition-transform duration-[1.6s] ease-(--ease-sicily) group-hover/img:scale-105\"\n          />\n        </Reveal>\n        <Reveal\n          variant=\"image\"\n          delay={250}\n          className=\"group/img absolute top-0 right-0 h-[55%] w-[64%] bg-background pb-[3%] pl-[3%]\"\n        >\n          <div className=\"size-full overflow-hidden shadow-[0_24px_50px_-24px_rgb(0_0_0/0.45)]\">\n            {/* eslint-disable-next-line @next/next/no-img-element */}\n            <img\n              src={images.inset}\n              alt=\"A plated dish on the pass\"\n              loading=\"lazy\"\n              className=\"size-full object-cover transition-transform duration-[1.6s] ease-(--ease-sicily) group-hover/img:scale-105\"\n            />\n          </div>\n        </Reveal>\n      </div>\n\n      <div className=\"order-1 pl-6 lg:order-2 lg:pl-0\">\n        <Reveal className=\"max-w-[26rem]\">\n          <SectionHeading eyebrow={eyebrow} title={title} />\n          <div className=\"mt-6\">\n            {items.map((item, index) => (\n              <Reveal\n                key={item.name + index}\n                delay={150 + index * 90}\n                className=\"border-b border-border last:border-b-0\"\n              >\n                <MenuItem item={item} />\n              </Reveal>\n            ))}\n          </div>\n          {cta && (\n            <SicilyLink href={cta.href} tone=\"ink\" className=\"mt-8\">\n              {cta.label}\n            </SicilyLink>\n          )}\n        </Reveal>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "menu"
+  ],
+  "type": "registry:block"
+}

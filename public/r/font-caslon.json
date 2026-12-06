@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-caslon",
+  "title": "Libre Caslon Text",
+  "description": "Libre Caslon Text, Sicily's serif for headings and body copy, as --font-caslon.",
+  "type": "registry:font",
+  "font": {
+    "family": "'Libre Caslon Text', serif",
+    "provider": "google",
+    "import": "Libre_Caslon_Text",
+    "variable": "--font-caslon",
+    "weight": [
+      "400",
+      "700"
+    ],
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource/libre-caslon-text"
+  }
+}

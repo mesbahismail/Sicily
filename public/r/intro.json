@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "intro",
+  "title": "Intro with collage",
+  "description": "Eyebrow, heading, copy and button beside two overlapping photos that wipe in. Used for “The taste comes first” and “The idea behind”.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "mesbahismail/Sicily/sicily-base"
+  ],
+  "files": [
+    {
+      "path": "src/components/sicily/intro.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Reveal } from \"@/components/sicily/reveal\"\nimport { SectionHeading } from \"@/components/sicily/section-heading\"\nimport { SicilyLink } from \"@/components/sicily/sicily-button\"\nimport { img, type NavItem } from \"@/components/sicily/site-config\"\n\n/**\n * Two overlapping photos: a large one bleeding off the page edge and a\n * smaller framed one tucked under its corner. Proportions follow the design\n * at every width.\n */\nexport function Collage({\n  main,\n  inset,\n  mainAlt = \"\",\n  insetAlt = \"\",\n  side = \"right\",\n  className,\n}: {\n  main: string\n  inset: string\n  mainAlt?: string\n  insetAlt?: string\n  /** Which page edge the large photo bleeds off. */\n  side?: \"left\" | \"right\"\n  className?: string\n}) {\n  const right = side === \"right\"\n  return (\n    <div className={cn(\"relative aspect-[1.2/1] w-full\", className)}>\n      <Reveal\n        variant=\"image\"\n        className={cn(\n          \"group/img absolute top-0 h-[79%] w-[83%] overflow-hidden\",\n          right ? \"right-0\" : \"left-0\"\n        )}\n      >\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img\n          src={main}\n          alt={mainAlt}\n          loading=\"lazy\"\n          className=\"size-full object-cover transition-transform duration-[1.6s] ease-(--ease-sicily) group-hover/img:scale-105\"\n        />\n      </Reveal>\n      <Reveal\n        variant=\"image\"\n        delay={250}\n        className={cn(\n          \"group/img absolute bottom-0 h-[43%] w-[42%] bg-background\",\n          right ? \"left-0 pt-[2.6%] pr-[2.6%]\" : \"right-0 pt-[2.6%] pl-[2.6%]\"\n        )}\n      >\n        <div className=\"size-full overflow-hidden shadow-[0_24px_50px_-24px_rgb(0_0_0/0.45)]\">\n          {/* eslint-disable-next-line @next/next/no-img-element */}\n          <img\n            src={inset}\n            alt={insetAlt}\n            loading=\"lazy\"\n            className=\"size-full object-cover transition-transform duration-[1.6s] ease-(--ease-sicily) group-hover/img:scale-105\"\n          />\n        </div>\n      </Reveal>\n    </div>\n  )\n}\n\n/**\n * Heading, copy and button beside a photo collage. Used for \"The taste comes\n * first\" on the home page and \"The idea behind\" on the about page.\n */\nexport function Intro({\n  id,\n  eyebrow = \"The taste comes first\",\n  title = \"Pull up a chair. Take a taste. Join us. Life is so endlessly\",\n  body = \"Morbi semper nulla ut metus vestibulum, at scelerisque leo tristique. Nullam et ex orci. Proin laoreet pharetra sollicitudin. Donec ultricies pretium elementum.\",\n  cta = { label: \"Check the menu\", href: \"/menu\" },\n  images = { main: img(\"dining.jpg\"), inset: img(\"plates.jpg\") },\n  className,\n}: {\n  id?: string\n  eyebrow?: string\n  title?: React.ReactNode\n  body?: React.ReactNode\n  cta?: NavItem | null\n  images?: { main: string; inset: string; mainAlt?: string; insetAlt?: string }\n  className?: string\n}) {\n  return (\n    <section\n      id={id}\n      className={cn(\n        \"grid scroll-mt-20 items-center gap-12 pl-gutter py-16 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10 lg:py-28\",\n        className\n      )}\n    >\n      <div className=\"pr-6 lg:pr-0\">\n        <Reveal className=\"max-w-[27rem]\">\n          <SectionHeading eyebrow={eyebrow} title={title} />\n          <p className=\"mt-6 text-[0.95rem] leading-[1.75] font-bold text-muted-foreground\">\n            {body}\n          </p>\n          {cta && (\n            <SicilyLink href={cta.href} tone=\"ink\" className=\"mt-9\">\n              {cta.label}\n            </SicilyLink>\n          )}\n        </Reveal>\n      </div>\n      <div className=\"pl-10 sm:pl-20 lg:pl-0\">\n        <Collage\n          main={images.main}\n          inset={images.inset}\n          mainAlt={images.mainAlt}\n          insetAlt={images.insetAlt}\n        />\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "content"
+  ],
+  "type": "registry:block"
+}

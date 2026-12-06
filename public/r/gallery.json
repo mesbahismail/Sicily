@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gallery",
+  "title": "Gallery",
+  "description": "Full-screen photo gallery with the boxed ← 1/6 → control and progress tabs.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "mesbahismail/Sicily/sicily-base"
+  ],
+  "files": [
+    {
+      "path": "src/components/sicily/gallery.tsx",
+      "content": "\"use client\"\n\nimport { ArrowLeftIcon, ArrowRightIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { gallery as defaultGallery } from \"@/components/sicily/site-config\"\nimport { SlideCounter, useSlider } from \"@/components/sicily/use-slider\"\n\n/**\n * Full-screen photo gallery with the boxed \"← 1/6 →\" control. Pair it with\n * <SiteHeader transparent />.\n */\nexport function Gallery({\n  images = defaultGallery,\n  interval = 6000,\n  className,\n}: {\n  images?: { image: string; alt: string }[]\n  interval?: number\n  className?: string\n}) {\n  const { index, next, prev, go, playing, handlers } = useSlider(images.length, {\n    interval,\n  })\n\n  return (\n    <section\n      aria-roledescription=\"carousel\"\n      aria-label=\"Gallery\"\n      tabIndex={-1}\n      {...handlers}\n      className={cn(\n        \"relative isolate h-svh max-h-[60rem] min-h-[34rem] overflow-hidden bg-ink outline-none\",\n        className\n      )}\n    >\n      {images.map((item, i) => (\n        <figure\n          key={item.image + i}\n          aria-hidden={i !== index}\n          className={cn(\n            \"absolute inset-0 -z-10 transition-[opacity,scale] duration-[1300ms] ease-(--ease-sicily)\",\n            i === index ? \"scale-100 opacity-100\" : \"scale-[1.04] opacity-0\"\n          )}\n        >\n          {/* eslint-disable-next-line @next/next/no-img-element */}\n          <img\n            src={item.image}\n            alt={item.alt}\n            loading={i === 0 ? \"eager\" : \"lazy\"}\n            className={cn(\n              \"size-full object-cover\",\n              i === index && \"animate-sicily-kenburns [animation-duration:14s]\"\n            )}\n          />\n        </figure>\n      ))}\n      <div className=\"absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/5 to-black/35\" />\n\n      <p className=\"sr-only\" aria-live=\"polite\">\n        {images[index]?.alt}\n      </p>\n\n      <div className=\"absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 pb-10 sm:pb-14\">\n        <div className=\"flex animate-sicily-rise items-center bg-white text-[#2b2b2d] shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] [animation-delay:300ms]\">\n          <button\n            type=\"button\"\n            onClick={prev}\n            aria-label=\"Previous photo\"\n            className=\"flex h-12 w-14 items-center justify-center transition-[translate,color] hover:-translate-x-0.5 hover:text-primary\"\n          >\n            <ArrowLeftIcon className=\"size-4\" strokeWidth={1.5} />\n          </button>\n          <SlideCounter\n            index={index}\n            count={images.length}\n            className=\"min-w-12 text-center font-serif text-lg italic\"\n          />\n          <button\n            type=\"button\"\n            onClick={next}\n            aria-label=\"Next photo\"\n            className=\"flex h-12 w-14 items-center justify-center transition-[translate,color] hover:translate-x-0.5 hover:text-primary\"\n          >\n            <ArrowRightIcon className=\"size-4\" strokeWidth={1.5} />\n          </button>\n        </div>\n        <div className=\"flex gap-2\" role=\"tablist\" aria-label=\"Choose a photo\">\n          {images.map((item, i) => (\n            <button\n              key={item.image + i}\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={i === index}\n              aria-label={`Photo ${i + 1}`}\n              onClick={() => go(i)}\n              className=\"relative h-0.5 w-8 overflow-hidden bg-white/35 transition-colors hover:bg-white/60\"\n            >\n              {i === index && (\n                <span\n                  key={`${index}-${playing}`}\n                  className={cn(\n                    \"absolute inset-0 origin-left bg-white\",\n                    playing ? \"animate-[sicily-progress_linear_both]\" : \"\"\n                  )}\n                  style={{ animationDuration: `${interval}ms` }}\n                />\n              )}\n            </button>\n          ))}\n        </div>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "gallery"
+  ],
+  "type": "registry:block"
+}

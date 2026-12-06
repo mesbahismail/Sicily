@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chefs",
+  "title": "Chefs",
+  "description": "“Meet the talent behind the taste”: chef portraits with names and roles.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "mesbahismail/Sicily/sicily-base"
+  ],
+  "files": [
+    {
+      "path": "src/components/sicily/chefs.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { Reveal } from \"@/components/sicily/reveal\"\nimport { SectionHeading } from \"@/components/sicily/section-heading\"\nimport { chefs as defaultChefs, type Chef } from \"@/components/sicily/site-config\"\n\n/** \"Meet the talent behind the taste\": a grid of chef portraits. */\nexport function Chefs({\n  eyebrow = \"Our chefs\",\n  title = \"Meet the talent behind the taste\",\n  chefs = defaultChefs,\n  className,\n}: {\n  eyebrow?: string\n  title?: string\n  chefs?: Chef[]\n  className?: string\n}) {\n  return (\n    <section className={cn(\"mx-auto max-w-[56rem] px-6 py-16 sm:py-24\", className)}>\n      <Reveal>\n        <SectionHeading eyebrow={eyebrow} title={title} align=\"center\" />\n      </Reveal>\n      <ul className=\"mt-12 grid grid-cols-1 gap-x-7 gap-y-10 min-[480px]:grid-cols-2 sm:mt-14 md:grid-cols-3\">\n        {chefs.map((chef, index) => (\n          <Reveal\n            as=\"li\"\n            key={chef.name}\n            delay={(index % 3) * 110}\n            className=\"group/chef text-center\"\n          >\n            <div className=\"relative overflow-hidden\">\n              {/* eslint-disable-next-line @next/next/no-img-element */}\n              <img\n                src={chef.image}\n                alt={chef.name}\n                loading=\"lazy\"\n                className=\"aspect-[1.48] w-full object-cover grayscale-[20%] transition-[scale,filter] duration-[1.2s] ease-(--ease-sicily) group-hover/chef:scale-[1.06] group-hover/chef:grayscale-0\"\n              />\n              <span className=\"absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-copper transition-transform duration-700 ease-(--ease-sicily) group-hover/chef:scale-x-100\" />\n            </div>\n            <h3 className=\"mt-4 font-heading text-lg\">{chef.name}</h3>\n            <p className=\"mt-1 font-label text-[0.6rem] font-semibold tracking-[0.2em] text-primary uppercase\">\n              {chef.role}\n            </p>\n          </Reveal>\n        ))}\n      </ul>\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "team"
+  ],
+  "type": "registry:block"
+}
