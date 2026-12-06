@@ -28,6 +28,7 @@ export function PostCard({ post, delay = 0 }: { post: Post; delay?: number }) {
           src={post.image}
           alt=""
           loading="lazy"
+          data-parallax-img=""
           className="aspect-[1.42] w-full object-cover transition-transform duration-[1.2s] ease-(--ease-sicily) group-hover/post:scale-[1.06]"
         />
       </Link>

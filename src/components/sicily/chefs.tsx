@@ -34,6 +34,7 @@ export function Chefs({
                 src={chef.image}
                 alt={chef.name}
                 loading="lazy"
+                data-parallax-img=""
                 className="aspect-[1.48] w-full object-cover grayscale-[20%] transition-[scale,filter] duration-[1.2s] ease-(--ease-sicily) group-hover/chef:scale-[1.06] group-hover/chef:grayscale-0"
               />
               <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-copper transition-transform duration-700 ease-(--ease-sicily) group-hover/chef:scale-x-100" />

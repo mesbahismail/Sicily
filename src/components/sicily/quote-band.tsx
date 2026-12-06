@@ -1,3 +1,5 @@
+import type * as React from "react"
+
 import { cn } from "@/lib/utils"
 import { Reveal } from "@/components/sicily/reveal"
 import { Squiggle } from "@/components/sicily/section-heading"
@@ -30,9 +32,14 @@ export function QuoteBand({
       </div>
 
       <div className="mx-auto grid max-w-[75rem] items-center gap-10 px-6 pb-14 sm:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] sm:gap-14 sm:pb-12 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] lg:gap-20 xl:px-0">
+        <div
+          data-parallax=""
+          style={{ "--parallax": "28px" } as React.CSSProperties}
+          className="-mt-10 w-[78%] max-w-[22rem] sm:-mt-12 sm:w-full"
+        >
         <Reveal
           variant="image"
-          className="-mt-10 w-[78%] max-w-[22rem] bg-background px-[9%] pb-[9%] sm:-mt-12 sm:w-full"
+          className="bg-background px-[9%] pb-[9%]"
         >
           <div className="group/img overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -44,10 +51,13 @@ export function QuoteBand({
             />
           </div>
         </Reveal>
+        </div>
 
         <Reveal as="figure" delay={150} className="relative text-white">
           <span
             aria-hidden="true"
+            data-parallax=""
+            style={{ "--parallax": "-70px" } as React.CSSProperties}
             className="pointer-events-none absolute -top-10 -left-4 font-serif text-[7rem] leading-none text-white/20 select-none"
           >
             &ldquo;

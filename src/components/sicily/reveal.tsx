@@ -15,9 +15,10 @@ type RevealProps<T extends React.ElementType> = {
 } & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className" | "children">
 
 /**
- * Fades and lifts its children in the first time they scroll into view.
- * Server-rendered markup is visible: content is only hidden once React has
- * hydrated, and motion is skipped for prefers-reduced-motion.
+ * Fades and lifts its children in as they scroll into view. In browsers with
+ * CSS scroll timelines the motion is tied to the scroll position (pure CSS);
+ * elsewhere it plays once when the element enters the viewport. Markup is
+ * visible without JavaScript, and motion is skipped for prefers-reduced-motion.
  */
 export function Reveal<T extends React.ElementType = "div">({
   as,
@@ -36,9 +37,12 @@ export function Reveal<T extends React.ElementType = "div">({
     const node = ref.current
     if (!node) return
     const show = () => node.setAttribute("data-reveal", "shown")
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    // Browsers with scroll timelines animate this in pure CSS (see globals.css).
+    if (!reduced && CSS.supports?.("animation-timeline: view()")) return
     if (
       typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      reduced
     ) {
       show()
       return
@@ -72,7 +76,13 @@ export function Reveal<T extends React.ElementType = "div">({
       ref={ref}
       data-reveal-variant={variant}
       className={cn(className)}
-      style={{ ...style, "--reveal-delay": `${delay}ms` } as React.CSSProperties}
+      style={
+        {
+          ...style,
+          "--reveal-delay": `${delay}ms`,
+          "--reveal-start": `${Math.min(delay / 10, 40)}%`,
+        } as React.CSSProperties
+      }
       {...props}
     >
       {children}

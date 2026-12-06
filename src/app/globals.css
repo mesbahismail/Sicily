@@ -238,6 +238,71 @@
   }
 }
 
+/*
+ * Scroll-driven motion. Where the browser supports scroll timelines (Chrome,
+ * Edge, Safari 26+), entrances, parallax, the self-drawing divider and the
+ * reading-progress line follow the scroll position in pure CSS. Elsewhere
+ * <Reveal> falls back to the fade-in above.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal-variant] {
+      animation: sicily-in-up linear both;
+      animation-timeline: view();
+      animation-range: entry var(--reveal-start, 0%) entry calc(var(--reveal-start, 0%) + 75%);
+    }
+    [data-reveal-variant="fade"] {
+      animation-name: sicily-in-fade;
+    }
+    [data-reveal-variant="left"] {
+      animation-name: sicily-in-left;
+    }
+    [data-reveal-variant="right"] {
+      animation-name: sicily-in-right;
+    }
+    [data-reveal-variant="image"] {
+      animation-name: sicily-in-wipe;
+      animation-range: entry var(--reveal-start, 0%) cover calc(var(--reveal-start, 0%) + 30%);
+    }
+    [data-reveal-variant="image"] img,
+    [data-parallax-img] {
+      animation: sicily-img-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    [data-squiggle] path {
+      animation: sicily-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 45%;
+    }
+    [data-parallax] {
+      animation: sicily-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    [data-hero-bg] {
+      animation: sicily-hero-bg linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    [data-hero-fade] {
+      animation: sicily-hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+    [data-wordmark] {
+      animation: sicily-wordmark linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    [data-scroll-progress] {
+      display: block;
+      animation: sicily-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -318,5 +383,114 @@
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes sicily-in-up {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes sicily-in-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sicily-in-left {
+  from {
+    opacity: 0;
+    translate: -64px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes sicily-in-right {
+  from {
+    opacity: 0;
+    translate: 64px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes sicily-in-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sicily-img-parallax {
+  from {
+    transform: translateY(-6%) scale(1.14);
+  }
+  to {
+    transform: translateY(6%) scale(1.14);
+  }
+}
+
+@keyframes sicily-draw {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sicily-drift {
+  from {
+    translate: 0 var(--parallax, 48px);
+  }
+  to {
+    translate: 0 calc(var(--parallax, 48px) * -1);
+  }
+}
+
+@keyframes sicily-hero-bg {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 28%;
+  }
+}
+
+@keyframes sicily-hero-out {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -90px;
+  }
+}
+
+@keyframes sicily-wordmark {
+  from {
+    opacity: 0;
+    letter-spacing: 0.45em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0;
   }
 }

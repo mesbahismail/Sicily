@@ -38,11 +38,21 @@ export function SiteHeader({
   const pathname = usePathname() ?? "/"
   const router = useRouter()
   const [scrolled, setScrolled] = React.useState(false)
+  const [tucked, setTucked] = React.useState(false)
+  const lastY = React.useRef(0)
   const [open, setOpen] = React.useState(false)
   const [pendingHref, setPendingHref] = React.useState<string | null>(null)
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    // Tuck the header away while scrolling down, bring it back on the way up.
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 24)
+      if (Math.abs(y - lastY.current) > 6) {
+        setTucked(y > lastY.current && y > 320)
+        lastY.current = y
+      }
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -64,7 +74,8 @@ export function SiteHeader({
     <header
       data-overlay={overlay ? "" : undefined}
       className={cn(
-        "group/header inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color,border-color] duration-500 ease-(--ease-sicily)",
+        "group/header inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color,border-color,translate] duration-500 ease-(--ease-sicily)",
+        tucked && !open && "-translate-y-full",
         transparent ? "fixed" : "sticky",
         overlay
           ? "border-b border-white/20 text-white"
@@ -72,6 +83,11 @@ export function SiteHeader({
         !transparent && !scrolled && "shadow-none"
       )}
     >
+      <span
+        aria-hidden="true"
+        data-scroll-progress=""
+        className="absolute inset-x-0 -bottom-px hidden h-px origin-left bg-copper"
+      />
       <div className="mx-auto flex h-18 max-w-[75rem] items-center justify-between gap-6 px-6 sm:h-20 xl:px-0">
         <Link
           href="/"

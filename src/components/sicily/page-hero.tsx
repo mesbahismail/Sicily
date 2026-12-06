@@ -26,15 +26,17 @@ export function PageHero({
         className
       )}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={image}
-        alt=""
-        fetchPriority="high"
-        className="absolute inset-0 -z-10 size-full animate-sicily-kenburns object-cover opacity-60 blur-[2px] grayscale-[35%]"
-      />
+      <div data-hero-bg="" className="absolute -inset-y-16 inset-x-0 -z-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={image}
+          alt=""
+          fetchPriority="high"
+          className="size-full animate-sicily-kenburns object-cover opacity-60 blur-[2px] grayscale-[35%]"
+        />
+      </div>
       <div className="absolute inset-0 -z-10 bg-[#1f1f21]/70" />
-      <div className="flex max-w-3xl flex-col items-center">
+      <div data-hero-fade="" className="flex max-w-3xl flex-col items-center">
         {eyebrow && (
           <Eyebrow className="animate-sicily-rise text-base sm:text-lg [animation-delay:100ms]">
             {eyebrow}

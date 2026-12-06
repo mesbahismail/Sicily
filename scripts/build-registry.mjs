@@ -88,6 +88,7 @@ const revealCss = {
   '[data-reveal-variant="image"]': readBlock('[data-reveal-variant="image"]'),
   '[data-reveal-variant="image"] img': readBlock('[data-reveal-variant="image"] img'),
   "[data-squiggle] path": readBlock("[data-squiggle] path"),
+  "@supports (animation-timeline: view())": readBlock("@supports (animation-timeline: view())"),
   "@media (prefers-reduced-motion: reduce)": readBlock("@media (prefers-reduced-motion: reduce)"),
 }
 

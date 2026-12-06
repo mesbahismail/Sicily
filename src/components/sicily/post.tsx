@@ -74,6 +74,7 @@ export function Article({ post }: { post: Post }) {
           src={post.image}
           alt=""
           fetchPriority="high"
+          data-hero-bg=""
           className="size-full animate-sicily-kenburns object-cover [animation-duration:14s]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-transparent" />

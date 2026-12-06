@@ -36,6 +36,7 @@ export function Hero({
       {...handlers}
       className="relative isolate flex min-h-[38rem] items-end overflow-hidden bg-ink text-white outline-none h-svh max-h-[64rem]"
     >
+      <div data-hero-bg="" className="absolute inset-0 -z-10">
       {slides.map((item, i) => (
         <div
           key={item.image + i}
@@ -59,10 +60,14 @@ export function Hero({
           />
         </div>
       ))}
+      </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/60 via-transparent to-black/40" />
 
-      <div className="mx-auto w-full max-w-[75rem] px-6 pb-36 sm:pb-40 xl:px-0">
+      <div
+        data-hero-fade=""
+        className="mx-auto w-full max-w-[75rem] px-6 pb-36 sm:pb-40 xl:px-0"
+      >
         <div key={index} className="flex max-w-[58rem] flex-col items-start">
           <p className="animate-sicily-rise font-label text-lg tracking-[0.04em] text-primary uppercase [animation-delay:150ms] sm:text-xl">
             {slide.eyebrow}

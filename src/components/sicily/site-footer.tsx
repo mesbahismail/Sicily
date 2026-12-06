@@ -127,7 +127,8 @@ export function SiteFooter({
         <Reveal variant="fade" className="pb-10 text-center">
           <Link
             href="/"
-            className="font-serif text-[2.6rem] leading-none text-white/25 transition-colors duration-500 hover:text-white/45"
+            data-wordmark=""
+            className="inline-block font-serif text-[2.6rem] leading-none text-white/25 transition-colors duration-500 hover:text-white/45"
           >
             {name}
           </Link>
