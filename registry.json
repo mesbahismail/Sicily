@@ -91,7 +91,7 @@
       "description": "Warm off-white and charcoal surfaces with a copper accent, in light and dark variants, with Libre Caslon Text as the body serif.",
       "cssVars": {
         "theme": {
-          "font-sans": "var(--font-caslon), \"Libre Caslon Text\", Georgia, serif",
+          "font-sans": "var(--font-montserrat), \"Montserrat\", \"Helvetica Neue\", Arial, sans-serif",
           "font-serif": "var(--font-caslon), \"Libre Caslon Text\", Georgia, serif",
           "font-heading": "var(--font-caslon), \"Libre Caslon Text\", Georgia, serif",
           "font-label": "var(--font-oswald), \"Oswald\", \"Arial Narrow\", sans-serif",
@@ -146,33 +146,33 @@
           "copper-to": "#d7ab72"
         },
         "dark": {
-          "background": "#262729",
+          "background": "#121213",
           "foreground": "#f4f4f5",
-          "card": "#2e2f31",
+          "card": "#1a1a1c",
           "card-foreground": "#f4f4f5",
-          "popover": "#2e2f31",
+          "popover": "#1a1a1c",
           "popover-foreground": "#f4f4f5",
           "primary": "#c99470",
-          "primary-foreground": "#1d1d1f",
-          "secondary": "#2f3032",
+          "primary-foreground": "#121213",
+          "secondary": "#1c1c1e",
           "secondary-foreground": "#f4f4f5",
-          "muted": "#2f3032",
-          "muted-foreground": "#9c9ca2",
-          "accent": "#3a3330",
+          "muted": "#1c1c1e",
+          "muted-foreground": "#9a9aa0",
+          "accent": "#241f1c",
           "accent-foreground": "#f4f4f5",
           "destructive": "#f97316",
-          "border": "#3a3b3e",
-          "input": "#323335",
+          "border": "#2a2a2d",
+          "input": "#1f1f21",
           "ring": "#c99470",
-          "sidebar": "#2e2f31",
+          "sidebar": "#1a1a1c",
           "sidebar-foreground": "#f4f4f5",
           "sidebar-primary": "#c99470",
-          "sidebar-primary-foreground": "#1d1d1f",
-          "sidebar-accent": "#3a3330",
+          "sidebar-primary-foreground": "#121213",
+          "sidebar-accent": "#241f1c",
           "sidebar-accent-foreground": "#f4f4f5",
-          "sidebar-border": "#3a3b3e",
+          "sidebar-border": "#2a2a2d",
           "sidebar-ring": "#c99470",
-          "ink": "#2b2b2d",
+          "ink": "#0b0b0c",
           "ink-foreground": "#f6f6f7"
         }
       },
@@ -184,7 +184,7 @@
       "name": "font-caslon",
       "type": "registry:font",
       "title": "Libre Caslon Text",
-      "description": "Libre Caslon Text, Sicily's serif for headings and body copy, as --font-caslon.",
+      "description": "Libre Caslon Text, Sicily's serif for headings, as --font-caslon.",
       "font": {
         "family": "'Libre Caslon Text', serif",
         "provider": "google",
@@ -198,6 +198,22 @@
           "latin"
         ],
         "dependency": "@fontsource/libre-caslon-text"
+      }
+    },
+    {
+      "name": "font-montserrat",
+      "type": "registry:font",
+      "title": "Montserrat",
+      "description": "Montserrat, Sicily's sans-serif for body copy, as --font-montserrat.",
+      "font": {
+        "family": "'Montserrat Variable', sans-serif",
+        "provider": "google",
+        "import": "Montserrat",
+        "variable": "--font-montserrat",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/montserrat"
       }
     },
     {
@@ -293,7 +309,7 @@
           "sicily-gutter": "max(1.5rem, calc((100% - 75rem) / 2))"
         },
         "dark": {
-          "ink": "#2b2b2d",
+          "ink": "#0b0b0c",
           "ink-foreground": "#f6f6f7"
         }
       },
@@ -616,7 +632,7 @@
       "type": "registry:block",
       "name": "footer",
       "title": "Footer",
-      "description": "Dark road map with an animated distance pin, weekly newsletter, link columns, social icons, theme switch and the large wordmark.",
+      "description": "Dark street map with an address pin and zoom, opening hours, weekly newsletter, link columns, social icons, theme switch and the large wordmark.",
       "registryDependencies": [
         "mesbahismail/Sicily/sicily-base",
         "input",
@@ -625,6 +641,10 @@
       "files": [
         {
           "path": "src/components/sicily/map-band.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/sicily/opening-hours.tsx",
           "type": "registry:component"
         },
         {
@@ -839,7 +859,7 @@
       "type": "registry:block",
       "name": "gallery",
       "title": "Gallery",
-      "description": "Full-screen photo gallery with the boxed ← 1/6 → control and progress tabs.",
+      "description": "Full-screen photo gallery with the boxed ← 1/6 → control.",
       "files": [
         {
           "path": "src/components/sicily/gallery.tsx",

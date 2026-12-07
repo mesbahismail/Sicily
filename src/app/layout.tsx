@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next"
-import { Libre_Caslon_Text, Oswald } from "next/font/google"
+import { Libre_Caslon_Text, Montserrat, Oswald } from "next/font/google"
 
-import { ThemeScript } from "@/components/sicily/theme-toggle"
+import { FloatingThemeToggle, ThemeScript } from "@/components/sicily/theme-toggle"
 import { siteConfig } from "@/components/sicily/site-config"
 
 import "./globals.css"
@@ -11,6 +11,12 @@ const caslon = Libre_Caslon_Text({
   weight: ["400", "700"],
   style: ["normal", "italic"],
   variable: "--font-caslon",
+  display: "swap",
+})
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
   display: "swap",
 })
 
@@ -32,7 +38,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f8f8fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#262729" },
+    { media: "(prefers-color-scheme: dark)", color: "#121213" },
   ],
 }
 
@@ -43,12 +49,15 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`scroll-smooth ${caslon.variable} ${oswald.variable}`}
+      className={`scroll-smooth ${caslon.variable} ${montserrat.variable} ${oswald.variable}`}
     >
       <head>
         <ThemeScript />
       </head>
-      <body className="min-h-svh overflow-x-clip antialiased">{children}</body>
+      <body className="min-h-svh overflow-x-clip antialiased">
+        {children}
+        <FloatingThemeToggle />
+      </body>
     </html>
   )
 }

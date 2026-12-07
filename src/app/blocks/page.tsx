@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRightIcon } from "lucide-react"
 
 import registry from "../../../registry.json"
 import { CopyCommand } from "@/components/site/copy-command"
@@ -8,6 +7,7 @@ import { Reveal } from "@/components/sicily/reveal"
 import { SectionHeading } from "@/components/sicily/section-heading"
 import { SiteFooter } from "@/components/sicily/site-footer"
 import { SiteHeader } from "@/components/sicily/site-header"
+import { LongArrow } from "@/components/sicily/sicily-button"
 
 export const metadata: Metadata = {
   title: "Blocks",
@@ -40,7 +40,7 @@ export default function BlocksPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-[75rem] px-6 py-16 sm:py-24 xl:px-0">
+      <main className="py-16 sm:py-24 px-gutter">
         <div className="flex max-w-2xl flex-col gap-6">
           <SectionHeading
             as="h1"
@@ -78,10 +78,12 @@ export default function BlocksPage() {
                 {previews[item.name] && (
                   <Link
                     href={previews[item.name]}
-                    className="flex items-center gap-1 font-label text-[0.65rem] tracking-[0.18em] text-muted-foreground uppercase transition-colors hover:text-primary"
+                    // The 404 demo is meant to be missing; don't prefetch it.
+                    prefetch={item.name === "not-found" ? false : undefined}
+                    className="flex items-center gap-2 font-label text-[0.65rem] tracking-[0.18em] text-muted-foreground uppercase transition-colors hover:text-primary"
                   >
                     Preview
-                    <ArrowUpRightIcon className="size-3.5" />
+                    <LongArrow />
                   </Link>
                 )}
               </div>

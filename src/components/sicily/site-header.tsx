@@ -23,8 +23,9 @@ function isActive(pathname: string, href: string) {
 }
 
 /**
- * Sicily's header. Pass `transparent` on pages that open with a full-bleed
- * photo: the header then floats over it in white and turns solid on scroll.
+ * Sicily's header, always pinned to the top. Pass `transparent` on pages that
+ * open with a full-bleed photo: the header then floats over it in white for as
+ * long as the photo is behind it, and turns solid once you scroll past it.
  */
 export function SiteHeader({
   transparent = false,
@@ -38,25 +39,33 @@ export function SiteHeader({
   const pathname = usePathname() ?? "/"
   const router = useRouter()
   const [scrolled, setScrolled] = React.useState(false)
-  const [tucked, setTucked] = React.useState(false)
-  const lastY = React.useRef(0)
+  const [moved, setMoved] = React.useState(false)
+  const headerRef = React.useRef<HTMLElement>(null)
   const [open, setOpen] = React.useState(false)
   const [pendingHref, setPendingHref] = React.useState<string | null>(null)
 
   React.useEffect(() => {
-    // Tuck the header away while scrolling down, bring it back on the way up.
+    // Over a full-bleed opener, stay transparent until it has scrolled out
+    // from under the header; otherwise turn solid as soon as the page moves.
     const onScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 24)
-      if (Math.abs(y - lastY.current) > 6) {
-        setTucked(y > lastY.current && y > 320)
-        lastY.current = y
-      }
+      const opener = transparent
+        ? document.querySelector("main")?.firstElementChild
+        : null
+      const headerHeight = headerRef.current?.offsetHeight ?? 0
+      const threshold = opener
+        ? opener.getBoundingClientRect().bottom + window.scrollY - headerHeight
+        : 24
+      setScrolled(window.scrollY >= threshold - 1)
+      setMoved(window.scrollY > 24)
     }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [transparent])
 
   // Navigate once the sheet has closed, so its scroll lock is released first.
   React.useEffect(() => {
@@ -72,23 +81,21 @@ export function SiteHeader({
 
   return (
     <header
+      ref={headerRef}
       data-overlay={overlay ? "" : undefined}
       className={cn(
-        "group/header inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color,border-color,translate] duration-500 ease-(--ease-sicily)",
-        tucked && !open && "-translate-y-full",
+        "group/header inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color,border-color] duration-500 ease-(--ease-sicily)",
         transparent ? "fixed" : "sticky",
         overlay
-          ? "border-b border-white/20 text-white"
+          ? cn(
+              "border-b border-white/20 text-white",
+              moved && "bg-black/35 backdrop-blur-md"
+            )
           : "border-b border-border/70 bg-background/90 text-foreground shadow-[0_8px_30px_-20px_rgb(0_0_0/0.35)] backdrop-blur-md supports-backdrop-filter:bg-background/75",
         !transparent && !scrolled && "shadow-none"
       )}
     >
-      <span
-        aria-hidden="true"
-        data-scroll-progress=""
-        className="absolute inset-x-0 -bottom-px hidden h-px origin-left bg-copper"
-      />
-      <div className="mx-auto flex h-18 max-w-[75rem] items-center justify-between gap-6 px-6 sm:h-20 xl:px-0">
+      <div className="flex h-18 items-center justify-between gap-6 sm:h-20 px-gutter">
         <Link
           href="/"
           aria-label={`${siteConfig.name} home`}
@@ -150,9 +157,9 @@ export function SiteHeader({
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-full gap-0 border-l-0 bg-ink text-ink-foreground sm:max-w-md"
+              className="gap-0 border-l-0 bg-ink text-ink-foreground data-[side=right]:w-full data-[side=right]:sm:max-w-none"
             >
-              <SheetHeader className="h-18 justify-center border-b border-white/10 px-6">
+              <SheetHeader className="h-18 justify-center border-b border-white/10 px-gutter">
                 <SheetTitle className="text-ink-foreground">
                   <Logo />
                 </SheetTitle>
@@ -160,7 +167,7 @@ export function SiteHeader({
                   Site navigation
                 </SheetDescription>
               </SheetHeader>
-              <nav aria-label="Mobile" className="flex flex-col px-6 pt-8">
+              <nav aria-label="Mobile" className="flex flex-col px-gutter pt-8">
                 {nav.map((item, index) => {
                   const active = isActive(pathname, item.href)
                   return (
@@ -175,19 +182,16 @@ export function SiteHeader({
                       }}
                       style={{ animationDelay: `${80 + index * 60}ms` }}
                       className={cn(
-                        "flex animate-sicily-rise items-center justify-between border-b border-white/10 py-4 font-serif text-[1.75rem] leading-none transition-colors",
+                        "flex animate-sicily-rise items-center border-b border-white/10 py-4 font-serif text-[1.75rem] leading-none transition-colors",
                         active ? "text-primary" : "text-ink-foreground hover:text-primary"
                       )}
                     >
                       {item.label}
-                      <span className="font-label text-[0.65rem] tracking-[0.2em] text-white/40">
-                        0{index + 1}
-                      </span>
                     </Link>
                   )
                 })}
               </nav>
-              <div className="mt-auto flex flex-col gap-6 p-6">
+              <div className="mt-auto flex flex-col gap-6 px-gutter py-6">
                 <SicilyLink
                   href={cta.href}
                   onClick={(event) => {

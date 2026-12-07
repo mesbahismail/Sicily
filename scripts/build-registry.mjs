@@ -137,9 +137,9 @@ const blocks = [
   {
     name: "footer",
     title: "Footer",
-    description: "Dark road map with an animated distance pin, weekly newsletter, link columns, social icons, theme switch and the large wordmark.",
+    description: "Dark street map with an address pin and zoom, opening hours, weekly newsletter, link columns, social icons, theme switch and the large wordmark.",
     registryDependencies: ["input", "label"],
-    files: comp("map-band", "newsletter", "site-footer"),
+    files: comp("map-band", "opening-hours", "newsletter", "site-footer"),
     categories: ["footer"],
   },
   {
@@ -209,7 +209,7 @@ const blocks = [
   {
     name: "gallery",
     title: "Gallery",
-    description: "Full-screen photo gallery with the boxed ← 1/6 → control and progress tabs.",
+    description: "Full-screen photo gallery with the boxed ← 1/6 → control.",
     files: comp("gallery"),
     categories: ["gallery"],
   },
@@ -286,7 +286,7 @@ const fonts = [
     name: "font-caslon",
     type: "registry:font",
     title: "Libre Caslon Text",
-    description: "Libre Caslon Text, Sicily's serif for headings and body copy, as --font-caslon.",
+    description: "Libre Caslon Text, Sicily's serif for headings, as --font-caslon.",
     font: {
       family: "'Libre Caslon Text', serif",
       provider: "google",
@@ -295,6 +295,20 @@ const fonts = [
       weight: ["400", "700"],
       subsets: ["latin"],
       dependency: "@fontsource/libre-caslon-text",
+    },
+  },
+  {
+    name: "font-montserrat",
+    type: "registry:font",
+    title: "Montserrat",
+    description: "Montserrat, Sicily's sans-serif for body copy, as --font-montserrat.",
+    font: {
+      family: "'Montserrat Variable', sans-serif",
+      provider: "google",
+      import: "Montserrat",
+      variable: "--font-montserrat",
+      subsets: ["latin"],
+      dependency: "@fontsource-variable/montserrat",
     },
   },
   {

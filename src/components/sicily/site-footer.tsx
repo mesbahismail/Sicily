@@ -5,6 +5,7 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { MapBand } from "@/components/sicily/map-band"
 import { Newsletter } from "@/components/sicily/newsletter"
+import { OpeningHours } from "@/components/sicily/opening-hours"
 import { Reveal } from "@/components/sicily/reveal"
 import { siteConfig } from "@/components/sicily/site-config"
 import { SocialIcon } from "@/components/sicily/social-icons"
@@ -36,7 +37,11 @@ export function SiteFooter({
     <footer className={cn("bg-ink text-ink-foreground", className)}>
       {showMap && <MapBand />}
 
-      <div className="mx-auto max-w-[75rem] px-6 xl:px-0">
+      <div className="px-gutter">
+        <Reveal className="border-b border-white/10 py-14 sm:py-16">
+          <OpeningHours />
+        </Reveal>
+
         <Reveal className="border-b border-white/10 py-14 sm:py-16">
           <Newsletter />
         </Reveal>

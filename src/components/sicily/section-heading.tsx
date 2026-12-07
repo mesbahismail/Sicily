@@ -2,7 +2,10 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** The little wavy rule Sicily puts under its headings. Draws itself in. */
+/**
+ * The little zigzag rule Sicily puts under its headings: four identical,
+ * sharp-cornered waves. Draws itself in.
+ */
 export function Squiggle({ className }: { className?: string }) {
   return (
     <svg
@@ -13,10 +16,11 @@ export function Squiggle({ className }: { className?: string }) {
       className={cn("h-2 w-[30px] text-muted-foreground/60", className)}
     >
       <path
-        d="M1 5.5c2.4 0 2.4-3 4.8-3s2.4 3 4.8 3 2.4-3 4.8-3 2.4 3 4.8 3 2.4-3 4.8-3 2.4 3 3 3"
+        d="M1 6 4.5 2 8 6l3.5-4L15 6l3.5-4L22 6l3.5-4L29 6"
         stroke="currentColor"
         strokeWidth="1.2"
-        strokeLinecap="round"
+        strokeLinecap="butt"
+        strokeLinejoin="miter"
       />
     </svg>
   )
@@ -70,7 +74,7 @@ export function SectionHeading({
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <Heading
         className={cn(
-          "font-heading text-[2rem] leading-[1.15] font-normal tracking-[-0.01em] text-balance sm:text-[2.5rem] lg:text-[2.75rem]",
+          "font-heading text-[1.85rem] leading-[1.15] font-normal tracking-[-0.01em] text-balance sm:text-[2.3rem] lg:text-[2.5rem]",
           titleClassName
         )}
       >

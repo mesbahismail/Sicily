@@ -16,7 +16,7 @@ export function TodaysMenu({
   title = "Enjoy the day's dish, straight from the chef to you.",
   items = todaysMenu,
   cta = { label: "Check the menu", href: "/menu" },
-  images = { main: img("today-chef.jpg"), inset: img("today-plate.jpg") },
+  images = { main: img("chef-plating.webp"), inset: img("pasta-bowl.webp") },
   className,
 }: {
   eyebrow?: string
@@ -29,7 +29,7 @@ export function TodaysMenu({
   return (
     <section
       className={cn(
-        "grid items-center gap-12 pr-gutter py-16 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-28",
+        "grid items-center gap-12 px-gutter py-16 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-28",
         className
       )}
     >
@@ -41,7 +41,7 @@ export function TodaysMenu({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={images.main}
-            alt="A chef plating a dish"
+            alt="The chef finishing a dish at the pass"
             loading="lazy"
             className="size-full object-cover transition-transform duration-[1.6s] ease-(--ease-sicily) group-hover/img:scale-105"
           />
@@ -51,11 +51,11 @@ export function TodaysMenu({
           delay={250}
           className="group/img absolute top-0 right-0 h-[55%] w-[64%] bg-background pb-[3%] pl-[3%]"
         >
-          <div className="size-full overflow-hidden shadow-[0_24px_50px_-24px_rgb(0_0_0/0.45)]">
+          <div className="size-full overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={images.inset}
-              alt="A plated dish on the pass"
+              alt="A bowl of pasta with tomato sauce and parmesan"
               loading="lazy"
               className="size-full object-cover transition-transform duration-[1.6s] ease-(--ease-sicily) group-hover/img:scale-105"
             />
@@ -63,7 +63,7 @@ export function TodaysMenu({
         </Reveal>
       </div>
 
-      <div className="order-1 pl-6 lg:order-2 lg:pl-0">
+      <div className="order-1 lg:order-2">
         <Reveal className="max-w-[26rem]">
           <SectionHeading eyebrow={eyebrow} title={title} />
           <div className="mt-6">

@@ -80,7 +80,7 @@ export function Article({ post }: { post: Post }) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-transparent" />
       </div>
 
-      <div className="relative mx-auto -mt-28 max-w-[44rem] animate-sicily-rise bg-background px-6 pt-10 pb-12 [animation-delay:200ms] sm:-mt-40 sm:px-16 sm:pt-12">
+      <div className="relative mx-(--sicily-gutter) -mt-28 animate-sicily-rise bg-background px-6 pt-10 pb-12 [animation-delay:200ms] sm:-mt-40 sm:px-16 sm:pt-12">
         <div className="flex flex-wrap items-center gap-4">
           <span className="bg-copper px-2.5 py-1 font-label text-[0.55rem] font-semibold tracking-[0.2em] text-white uppercase">
             {post.category}
@@ -90,7 +90,7 @@ export function Article({ post }: { post: Post }) {
             {post.readTime}
           </span>
         </div>
-        <h1 className="mt-5 font-heading text-[2rem] leading-[1.2] text-balance sm:text-[2.6rem]">
+        <h1 className="mt-5 font-heading text-[1.85rem] leading-[1.2] text-balance sm:text-[2.4rem]">
           {post.title}
         </h1>
         <Squiggle className="mt-5" />
@@ -162,8 +162,8 @@ export function Comments({
 
   return (
     <section id="comments" className="scroll-mt-24 bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-[44rem] px-6 py-14 sm:px-16 sm:py-16">
-        <h2 className="font-heading text-3xl">
+      <div className="px-gutter py-14 sm:py-16">
+        <h2 className="font-heading text-[1.75rem]">
           Comments <span className="text-white/40">{total}</span>
         </h2>
         <ul className="mt-6">

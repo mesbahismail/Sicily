@@ -1,10 +1,10 @@
 "use client"
 
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { gallery as defaultGallery } from "@/components/sicily/site-config"
 import { SlideCounter, useSlider } from "@/components/sicily/use-slider"
+import { LongArrow } from "@/components/sicily/sicily-button"
 
 /**
  * Full-screen photo gallery with the boxed "← 1/6 →" control. Pair it with
@@ -19,7 +19,7 @@ export function Gallery({
   interval?: number
   className?: string
 }) {
-  const { index, next, prev, go, playing, handlers } = useSlider(images.length, {
+  const { index, next, prev, handlers } = useSlider(images.length, {
     interval,
   })
 
@@ -67,47 +67,23 @@ export function Gallery({
             type="button"
             onClick={prev}
             aria-label="Previous photo"
-            className="flex h-12 w-14 items-center justify-center transition-[translate,color] hover:-translate-x-0.5 hover:text-primary"
+            className="flex h-12 w-20 items-center justify-center transition-[translate,color] hover:-translate-x-0.5 hover:text-primary"
           >
-            <ArrowLeftIcon className="size-4" strokeWidth={1.5} />
+            <LongArrow className="rotate-180" />
           </button>
           <SlideCounter
             index={index}
             count={images.length}
-            className="min-w-12 text-center font-serif text-lg italic"
+            className="min-w-16 text-center font-serif text-lg italic"
           />
           <button
             type="button"
             onClick={next}
             aria-label="Next photo"
-            className="flex h-12 w-14 items-center justify-center transition-[translate,color] hover:translate-x-0.5 hover:text-primary"
+            className="flex h-12 w-20 items-center justify-center transition-[translate,color] hover:translate-x-0.5 hover:text-primary"
           >
-            <ArrowRightIcon className="size-4" strokeWidth={1.5} />
+            <LongArrow />
           </button>
-        </div>
-        <div className="flex gap-2" role="tablist" aria-label="Choose a photo">
-          {images.map((item, i) => (
-            <button
-              key={item.image + i}
-              type="button"
-              role="tab"
-              aria-selected={i === index}
-              aria-label={`Photo ${i + 1}`}
-              onClick={() => go(i)}
-              className="relative h-0.5 w-8 overflow-hidden bg-white/35 transition-colors hover:bg-white/60"
-            >
-              {i === index && (
-                <span
-                  key={`${index}-${playing}`}
-                  className={cn(
-                    "absolute inset-0 origin-left bg-white",
-                    playing ? "animate-[sicily-progress_linear_both]" : ""
-                  )}
-                  style={{ animationDuration: `${interval}ms` }}
-                />
-              )}
-            </button>
-          ))}
         </div>
       </div>
     </section>

@@ -13,8 +13,8 @@ export function QuoteBand({
   quote = "If more of us valued food & cheer and song above hoarded gold, it would be a merrier world.",
   author = "Ben Burnley",
   role = "Chef & founder of Sicily",
-  image = img("chef-portrait.jpg"),
-  imageAlt = "Ben Burnley at the pizza oven",
+  image = img("chef-quote.webp"),
+  imageAlt = "Ben Burnley at the pass, saucing a plate",
   className,
 }: {
   quote?: string
@@ -31,7 +31,7 @@ export function QuoteBand({
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgb(255_255_255/0.18),transparent_55%)]" />
       </div>
 
-      <div className="mx-auto grid max-w-[75rem] items-center gap-10 px-6 pb-14 sm:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] sm:gap-14 sm:pb-12 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] lg:gap-20 xl:px-0">
+      <div className="grid items-center gap-10 pb-14 sm:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] sm:gap-14 sm:pb-12 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] lg:gap-20 px-gutter">
         <div
           data-parallax=""
           style={{ "--parallax": "28px" } as React.CSSProperties}
@@ -53,16 +53,14 @@ export function QuoteBand({
         </Reveal>
         </div>
 
-        <Reveal as="figure" delay={150} className="relative text-white">
+        <Reveal as="figure" delay={150} className="relative text-white sm:mt-8">
           <span
             aria-hidden="true"
-            data-parallax=""
-            style={{ "--parallax": "-70px" } as React.CSSProperties}
-            className="pointer-events-none absolute -top-10 -left-4 font-serif text-[7rem] leading-none text-white/20 select-none"
+            className="pointer-events-none absolute -top-[0.1em] -left-[0.22em] font-serif text-[10rem] leading-[0.75] text-white/25 italic select-none sm:text-[12rem] lg:text-[14rem]"
           >
             &ldquo;
           </span>
-          <blockquote className="relative font-heading text-[1.65rem] leading-[1.3] text-balance sm:text-[1.9rem] lg:text-[2.2rem]">
+          <blockquote className="relative font-heading text-[1.5rem] leading-[1.3] text-balance sm:text-[1.75rem] lg:text-[2rem]">
             {quote}&rdquo;
           </blockquote>
           <Squiggle className="mt-5 text-white/60" />

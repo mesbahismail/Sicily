@@ -26,7 +26,7 @@ export function MenuItem({
         </h3>
         <span
           aria-hidden="true"
-          className="mb-1 h-px flex-1 origin-left scale-x-0 bg-border transition-transform duration-500 ease-(--ease-sicily) group-hover/item:scale-x-100"
+          className="flex-1"
         />
         <span className="ml-auto font-serif text-[1.05rem] tabular-nums">
           {item.price}

@@ -16,7 +16,7 @@ export default function ContactPage() {
     <>
       <SiteHeader />
       <main>
-        <PageHero title="Contact us" image={img("today-chef.jpg")} />
+        <PageHero title="Contact us" image={img("courtyard.webp")} />
         <Contact />
       </main>
       <SiteFooter />

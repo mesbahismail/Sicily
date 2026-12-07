@@ -20,7 +20,7 @@ export function Features({
 }) {
   return (
     <section className={cn("bg-muted py-16 sm:py-20", className)}>
-      <ul className="mx-auto grid max-w-4xl gap-12 px-6 sm:grid-cols-3 sm:gap-8">
+      <ul className="grid gap-12 px-gutter sm:grid-cols-3 sm:gap-8">
         {items.map((feature, index) => {
           const Icon = icons[feature.icon]
           return (
@@ -33,7 +33,7 @@ export function Features({
               <span className="flex size-10 items-center justify-center text-primary transition-transform duration-500 ease-(--ease-sicily) group-hover/feature:-translate-y-1 group-hover/feature:rotate-[-8deg]">
                 <Icon className="size-6" strokeWidth={1.25} />
               </span>
-              <h3 className="mt-3 font-heading text-xl">{feature.title}</h3>
+              <h3 className="mt-3 font-heading text-[1.15rem]">{feature.title}</h3>
               <p className="mt-2 max-w-[15rem] text-[0.85rem] leading-relaxed text-muted-foreground">
                 {feature.description}
               </p>

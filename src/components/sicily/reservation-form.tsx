@@ -165,7 +165,7 @@ export function ReservationForm({
         )}
       >
         <CalendarCheckIcon className="size-8 text-primary" strokeWidth={1.25} />
-        <h2 className="mt-4 font-heading text-3xl">
+        <h2 className="mt-4 font-heading text-[1.75rem]">
           See you soon, {summary.firstName}.
         </h2>
         <p className="mt-3 text-muted-foreground">
@@ -190,7 +190,7 @@ export function ReservationForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className={cn("mx-auto max-w-[56rem] px-6 py-16 sm:py-20", className)}
+      className={cn("px-gutter py-16 sm:py-20", className)}
     >
       <Reveal className="grid gap-x-7 gap-y-5 sm:grid-cols-2">
         <TextField name="firstName" placeholder="First name" autoComplete="given-name" />

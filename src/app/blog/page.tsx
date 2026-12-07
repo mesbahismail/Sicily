@@ -19,7 +19,7 @@ export default function BlogPage() {
         <PageHero
           eyebrow="Our blog"
           title="Read the stories behind our unique taste & presentation"
-          image={img("hero-dining.jpg")}
+          image={img("bistro-window.webp")}
         />
         <Blog />
       </main>

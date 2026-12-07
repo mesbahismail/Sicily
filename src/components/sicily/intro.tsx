@@ -53,7 +53,7 @@ export function Collage({
           right ? "left-0 pt-[2.6%] pr-[2.6%]" : "right-0 pt-[2.6%] pl-[2.6%]"
         )}
       >
-        <div className="size-full overflow-hidden shadow-[0_24px_50px_-24px_rgb(0_0_0/0.45)]">
+        <div className="size-full overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={inset}
@@ -74,10 +74,10 @@ export function Collage({
 export function Intro({
   id,
   eyebrow = "The taste comes first",
-  title = "Pull up a chair. Take a taste. Join us. Life is so endlessly",
+  title = "Pull up a chair. Take a taste. Join us. Life is so endlessly delicious.",
   body = "Morbi semper nulla ut metus vestibulum, at scelerisque leo tristique. Nullam et ex orci. Proin laoreet pharetra sollicitudin. Donec ultricies pretium elementum.",
   cta = { label: "Check the menu", href: "/menu" },
-  images = { main: img("dining.jpg"), inset: img("plates.jpg") },
+  images = { main: img("antipasti-barrel.webp"), inset: img("pizza-spread.webp") },
   className,
 }: {
   id?: string
@@ -92,14 +92,14 @@ export function Intro({
     <section
       id={id}
       className={cn(
-        "grid scroll-mt-20 items-center gap-12 pl-gutter py-16 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10 lg:py-28",
+        "grid scroll-mt-20 items-center gap-12 px-gutter py-16 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10 lg:py-28",
         className
       )}
     >
-      <div className="pr-6 lg:pr-0">
+      <div>
         <Reveal className="max-w-[27rem]">
           <SectionHeading eyebrow={eyebrow} title={title} />
-          <p className="mt-6 text-[0.95rem] leading-[1.75] font-bold text-muted-foreground">
+          <p className="mt-6 text-[0.95rem] leading-[1.75] font-medium text-muted-foreground">
             {body}
           </p>
           {cta && (

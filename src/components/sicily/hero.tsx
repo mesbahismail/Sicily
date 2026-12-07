@@ -1,9 +1,9 @@
 "use client"
 
-import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { SicilyLink } from "@/components/sicily/sicily-button"
+import { LongArrow, SicilyLink } from "@/components/sicily/sicily-button"
 import { heroSlides, type Slide } from "@/components/sicily/site-config"
 import { SlideCounter, useSlider } from "@/components/sicily/use-slider"
 
@@ -27,14 +27,17 @@ export function Hero({
     interval,
   })
   const slide = slides[index]
+  const glideRef = useGlidePast(discoverHref)
 
   return (
     <section
+      ref={glideRef}
+      data-splash=""
       aria-roledescription="carousel"
       aria-label="Highlights"
       tabIndex={-1}
       {...handlers}
-      className="relative isolate flex min-h-[38rem] items-end overflow-hidden bg-ink text-white outline-none h-svh max-h-[64rem]"
+      className="relative isolate flex min-h-[38rem] items-center overflow-hidden bg-ink text-white outline-none h-svh max-h-[64rem]"
     >
       <div data-hero-bg="" className="absolute inset-0 -z-10">
       {slides.map((item, i) => (
@@ -66,13 +69,16 @@ export function Hero({
 
       <div
         data-hero-fade=""
-        className="mx-auto w-full max-w-[75rem] px-6 pb-36 sm:pb-40 xl:px-0"
+        className="w-full pt-20 pb-28 px-gutter"
       >
-        <div key={index} className="flex max-w-[58rem] flex-col items-start">
-          <p className="animate-sicily-rise font-label text-lg tracking-[0.04em] text-primary uppercase [animation-delay:150ms] sm:text-xl">
+        <div
+          key={index}
+          className="flex w-full flex-col items-start sm:max-w-[80vw] lg:max-w-[60vw]"
+        >
+          <p className="animate-sicily-rise font-label text-base tracking-[0.04em] text-primary uppercase [animation-delay:150ms] sm:text-lg">
             {slide.eyebrow}
           </p>
-          <h1 className="mt-3 animate-sicily-rise font-heading text-[2.15rem] leading-[1.18] text-balance [animation-delay:300ms] sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="mt-3 animate-sicily-rise font-heading text-[1.6rem] leading-[1.2] text-balance [animation-delay:300ms] sm:text-[2rem] lg:text-[2.35rem]">
             {slide.title}
           </h1>
           {slide.cta && (
@@ -88,14 +94,24 @@ export function Hero({
       </div>
 
       <div className="absolute inset-x-0 bottom-0">
-        <div className="relative mx-auto flex h-28 max-w-[75rem] items-center justify-end px-6 xl:px-0">
+        <div className="relative flex h-28 items-center justify-end px-gutter">
           <a
             href={discoverHref}
+            onClick={(event) => {
+              const target = document.querySelector<HTMLElement>(discoverHref)
+              if (!target) return
+              event.preventDefault()
+              glideTo(target)
+            }}
             className="group/discover absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 font-label text-[0.6rem] font-semibold tracking-[0.25em] text-white/80 uppercase transition-colors hover:text-white max-sm:left-6 max-sm:translate-x-0"
           >
             {discoverLabel}
-            <span className="flex size-8 items-center justify-center rounded-full border border-white/60 transition-colors group-hover/discover:border-white group-hover/discover:bg-white/10">
-              <ArrowDownIcon className="size-3.5 animate-sicily-scroll" strokeWidth={1.5} />
+            <span className="relative mt-3 size-9 rounded-full border-[1.5px] border-white/70 transition-colors group-hover/discover:border-white group-hover/discover:bg-white/10">
+              <span className="absolute inset-x-0 -top-3.5 flex justify-center">
+                <span className="animate-sicily-scroll">
+                  <LongArrow direction="down" className="h-6.5" />
+                </span>
+              </span>
             </span>
           </a>
 
@@ -105,23 +121,23 @@ export function Hero({
               count={slides.length}
               className="font-serif text-lg italic"
             />
-            <div className="flex items-center">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={prev}
                 aria-label="Previous slide"
-                className="flex size-10 items-center justify-center text-white/80 transition-[color,translate] hover:-translate-x-0.5 hover:text-white"
+                className="flex h-10 w-14 items-center justify-center text-white/80 transition-[color,translate] hover:-translate-x-0.5 hover:text-white"
               >
-                <ArrowLeftIcon className="size-4" strokeWidth={1.5} />
+                <LongArrow className="rotate-180" />
               </button>
               <span aria-hidden="true" className="h-4 w-px bg-white/40" />
               <button
                 type="button"
                 onClick={next}
                 aria-label="Next slide"
-                className="flex size-10 items-center justify-center text-white/80 transition-[color,translate] hover:translate-x-0.5 hover:text-white"
+                className="flex h-10 w-14 items-center justify-center text-white/80 transition-[color,translate] hover:translate-x-0.5 hover:text-white"
               >
-                <ArrowRightIcon className="size-4" strokeWidth={1.5} />
+                <LongArrow />
               </button>
             </div>
           </div>
@@ -140,4 +156,106 @@ export function Hero({
       </div>
     </section>
   )
+}
+
+/** Where `target` sits once scrolled to, honouring its scroll-margin-top. */
+function targetY(target: HTMLElement) {
+  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+  return target.getBoundingClientRect().top + window.scrollY - margin
+}
+
+let gliding = false
+
+/**
+ * One eased, uninterrupted scroll to `target` (about a second). Instant when
+ * the visitor prefers reduced motion.
+ */
+function glideTo(target: HTMLElement, onDone?: () => void) {
+  const to = targetY(target)
+  const from = window.scrollY
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.scrollTo({ top: to, behavior: "instant" })
+    onDone?.()
+    return
+  }
+  gliding = true
+  const duration = 1100
+  const start = performance.now()
+  const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / duration)
+    window.scrollTo({ top: from + (to - from) * ease(t), behavior: "instant" })
+    if (t < 1) requestAnimationFrame(step)
+    else {
+      // Swallow the tail of trackpad momentum before handing scrolling back.
+      setTimeout(() => {
+        gliding = false
+        onDone?.()
+      }, 350)
+    }
+  }
+  requestAnimationFrame(step)
+}
+
+/**
+ * While the hero is on screen, a single downward scroll (wheel, trackpad,
+ * swipe or Page Down) glides smoothly past it to `href` in one motion.
+ */
+function useGlidePast(href: string) {
+  const ref = React.useRef<HTMLElement>(null)
+
+  React.useEffect(() => {
+    const hero = ref.current
+    const target = href.startsWith("#")
+      ? document.querySelector<HTMLElement>(href)
+      : null
+    if (!hero || !target) return
+
+    const inHero = () => window.scrollY < targetY(target) - 4
+    const go = () => {
+      if (!gliding && inHero()) glideTo(target)
+    }
+
+    const onWheel = (event: WheelEvent) => {
+      if (gliding) return event.preventDefault()
+      if (event.deltaY > 0 && !event.ctrlKey && inHero()) {
+        event.preventDefault()
+        go()
+      }
+    }
+    let touchY = 0
+    const onTouchStart = (event: TouchEvent) => {
+      touchY = event.touches[0].clientY
+    }
+    const onTouchMove = (event: TouchEvent) => {
+      if (gliding) return event.preventDefault()
+      if (touchY - event.touches[0].clientY > 12 && inHero()) {
+        event.preventDefault()
+        go()
+      }
+    }
+    const onKey = (event: KeyboardEvent) => {
+      const field = (event.target as HTMLElement | null)?.closest(
+        "input, textarea, select, [contenteditable]"
+      )
+      if (field || !inHero()) return
+      if (["PageDown", " ", "ArrowDown"].includes(event.key) && !event.shiftKey) {
+        event.preventDefault()
+        go()
+      }
+    }
+
+    window.addEventListener("wheel", onWheel, { passive: false })
+    window.addEventListener("touchstart", onTouchStart, { passive: true })
+    window.addEventListener("touchmove", onTouchMove, { passive: false })
+    window.addEventListener("keydown", onKey)
+    return () => {
+      window.removeEventListener("wheel", onWheel)
+      window.removeEventListener("touchstart", onTouchStart)
+      window.removeEventListener("touchmove", onTouchMove)
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [href])
+
+  return ref
 }

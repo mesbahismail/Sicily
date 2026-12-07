@@ -19,7 +19,7 @@ export default function BookPage() {
         <PageHero
           eyebrow="Book a table"
           title="Let food be thy medicine and medicine be thy food."
-          image={img("restaurant.jpg")}
+          image={img("table-setting.webp")}
         />
         <ReservationForm />
       </main>

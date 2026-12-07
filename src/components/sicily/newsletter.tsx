@@ -45,7 +45,7 @@ export function Newsletter({
     >
       <div className="flex flex-col gap-2">
         <Eyebrow className="text-[0.72rem] sm:text-[0.78rem]">{eyebrow}</Eyebrow>
-        <h2 className="font-heading text-[2rem] leading-tight sm:text-[2.35rem]">
+        <h2 className="font-heading text-[1.85rem] leading-tight sm:text-[2.15rem]">
           {title}
         </h2>
         <Squiggle className="mt-2 text-white/40" />

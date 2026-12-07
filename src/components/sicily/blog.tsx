@@ -178,7 +178,7 @@ export function Blog({
   return (
     <section
       className={cn(
-        "mx-auto grid max-w-[75rem] gap-12 px-6 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-10 xl:px-0",
+        "grid gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-10 px-gutter",
         className
       )}
     >
@@ -191,14 +191,14 @@ export function Blog({
           </div>
         ) : (
           <div className="flex animate-sicily-rise flex-col items-start gap-3 py-10">
-            <p className="font-heading text-2xl">Nothing on the menu for that.</p>
+            <p className="font-heading text-[1.4rem]">Nothing on the menu for that.</p>
             <button
               type="button"
               onClick={() => {
                 setQuery("")
                 setCategory(null)
               }}
-              className="font-label text-[0.7rem] tracking-[0.2em] text-primary uppercase underline-offset-4 hover:underline"
+              className="font-label text-[0.7rem] tracking-[0.2em] text-primary uppercase transition-colors hover:text-foreground"
             >
               Clear filters
             </button>

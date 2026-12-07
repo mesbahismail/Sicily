@@ -57,7 +57,7 @@ export function Contact({
   return (
     <section
       className={cn(
-        "mx-auto grid max-w-[75rem] gap-14 px-6 py-16 sm:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-24 xl:px-0",
+        "grid gap-14 py-16 sm:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-24 px-gutter",
         className
       )}
     >

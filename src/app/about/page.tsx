@@ -21,10 +21,10 @@ export default function AboutPage() {
           eyebrow="The idea behind"
           title="We are better people when We have less on our plate."
           images={{
-            main: img("interior.jpg"),
-            inset: img("table.jpg"),
+            main: img("evening-interior.webp"),
+            inset: img("dinner-table.webp"),
             mainAlt: "Sicily's dining room",
-            insetAlt: "A salad and a glass of white wine",
+            insetAlt: "Steak, burrata and pasta shared at the table",
           }}
         />
         <div aria-hidden="true" className="mx-auto h-px w-12 bg-border" />

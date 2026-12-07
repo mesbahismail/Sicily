@@ -1,7 +1,6 @@
 import * as React from "react"
 import Link from "next/link"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ArrowRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -13,7 +12,7 @@ import { cn } from "@/lib/utils"
  */
 export const sicilyButtonVariants = cva(
   [
-    "group/sb relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 overflow-hidden",
+    "group/sb relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-3 overflow-hidden",
     "font-label text-[0.68rem] font-medium tracking-[0.22em] whitespace-nowrap uppercase",
     "transition-[color,background-color,box-shadow,translate] duration-300 ease-(--ease-sicily)",
     "outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px",
@@ -42,6 +41,40 @@ export const sicilyButtonVariants = cva(
   }
 )
 
+/**
+ * A long, thin arrow: 30px shaft, 1.5px stroke. Points right by default; use
+ * rotate-180 for "back", or direction="down" for a vertical arrow.
+ */
+export function LongArrow({
+  direction = "right",
+  className,
+}: {
+  direction?: "right" | "down"
+  className?: string
+}) {
+  const down = direction === "down"
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={down ? "0 0 12 30" : "0 0 30 12"}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="square"
+      className={cn(
+        "shrink-0 overflow-visible",
+        down ? "h-[1.875rem] w-3" : "h-3 w-[1.875rem]",
+        className
+      )}
+    >
+      <path
+        d={down ? "M6 1v27M1 23l5 5 5-5" : "M1 6h27M23 1l5 5-5 5"}
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )
+}
+
 type Shared = VariantProps<typeof sicilyButtonVariants> & {
   className?: string
   children: React.ReactNode
@@ -54,11 +87,7 @@ function Inner({ children, arrow = true }: Pick<Shared, "children" | "arrow">) {
     <>
       <span className="relative">{children}</span>
       {arrow && (
-        <ArrowRightIcon
-          aria-hidden="true"
-          className="relative size-3.5 transition-transform duration-300 ease-(--ease-sicily) group-hover/sb:translate-x-1"
-          strokeWidth={1.75}
-        />
+        <LongArrow className="relative transition-transform duration-300 ease-(--ease-sicily) group-hover/sb:translate-x-1" />
       )}
     </>
   )

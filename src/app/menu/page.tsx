@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/sicily/site-header"
 
 export const metadata: Metadata = {
   title: "Our menu",
-  description: "Entrées, main dishes and desserts at Sicily.",
+  description: "Antipasti, pasta, secondi, pizza and dolci at Sicily.",
 }
 
 export default function MenuPage() {
@@ -18,8 +18,13 @@ export default function MenuPage() {
       <main>
         <PageHero
           eyebrow="Our menu"
-          title="After a good dinner one can forgive anybody, even one's own relations."
-          image={img("today-plate.jpg")}
+          title={
+            <>
+              After a good dinner one can forgive anybody,
+              <br className="max-sm:hidden" /> even one&apos;s own relations.
+            </>
+          }
+          image={img("dinner-table.webp")}
         />
         <MenuList />
       </main>
